@@ -54,7 +54,7 @@ const CATEGORIES = [
         nominees: [
         "Big Walk", "Mina the Hollower", "Meccha Chameleon", "Valheim",
         "Mewgenics", "Pathologic 3", "How to Fish", "MOUSE: P.I. For Hire"] },
-        
+
     { id: "shooter", name: "Шутер Года", banner: "Banners/shooter.webp", cards: true, ratio: "2 / 3",
         images: {
         "Marathon": "Pictures/marathon.webp", "Call of Duty: Modern Warfare 4": "Pictures/call.webp",
@@ -167,10 +167,12 @@ const CATEGORIES = [
         nominees: [
         "Clair Obscur: Expedition 33"] },
 
-    { id: "most-anticipated", name: "Ожидание Года", banner: "Banners/anticipated.webp", nominees: [
-        "Persona 6", "Tides of Annihilation", "Stellar Blade Blood Rain", "Ananta",
-        "Final Fantasy VII Revelation", "Fable", "God of War: Laufey",
-        "Stranger Than Heaven", "The Witcher 4", "Squadron 42", "Star Citizen"] },
+    { id: "most-anticipated", name: "Ожидание Года", banner: "Banners/anticipated.webp", cards: true, ratio: "2 / 3",
+        images: { "Persona 6": "Pictures/persona.webp", "Ananta": "Pictures/ananta.webp", "Fable": "Pictures/fable.webp",
+        "Stranger Than Heaven": "Pictures/stranger.webp", "The Witcher 4": "Pictures/witcher4.webp" },
+        nominees: [
+        "Persona 6", "Ananta", "Fable",
+        "Stranger Than Heaven", "The Witcher 4"] },
 
     { id: "man-of-the-year", name: "Мужчина Года", banner: "Banners/man.webp", cards: true,
         images: {
