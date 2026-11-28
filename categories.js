@@ -21,11 +21,11 @@ const CATEGORIES = [
         images: {
         "Resident Evil Requiem": "Pictures/resident.webp", "Grand Theft Auto VI": "Pictures/gta.webp", "PRAGMATA": "Pictures/pragmata.webp",
         "007: First Light": "Pictures/007.webp", "Control: Resonant": "Pictures/control.webp", "Crimson Desert": "Pictures/crimson.webp", "Onimusha: Way of the Sword": "Pictures/onimusha.webp",
-        "Ace Combat 8: Wings of Theve": "Pictures/ace.webp" },
+        "Lego Batman: Legacy of the Dark Knight": "Pictures/lego.webp" },
         nominees: [
         "Resident Evil Requiem", "Grand Theft Auto VI", "PRAGMATA", "007: First Light",
         "Control: Resonant", "Crimson Desert", "Onimusha: Way of the Sword",
-        "Ace Combat 8: Wings of Theve"] },
+        "Lego Batman: Legacy of the Dark Knight"] },
 
     { id: "multiplayer", name: "Multiplayer Года", banner: "Banners/multiplayer.webp", cards: true, ratio: "2 / 3",
         images: {
@@ -47,12 +47,14 @@ const CATEGORIES = [
         "Big Walk", "How to Fish", "Bombanana", "Grain Rot",
         "Crashout Crew", "Dumb Ways to Build", "YAPYAP", "MECCHA CHAMELEON"] },
 
-    { id: "indie", name: "Инди Года", banner: "Banners/indie.webp", nominees: [
-        "Mewgenics", "Pathologic 3", "Valheim", "MECCHA CHAMELEON", "Windrose",
-        "Big Walk", "How to Fish", "Bombanana", "MOUSE: P.I. For Hire",
-        "ReStory: Chill Electronics Repairs", "REPLACED", "Dressmaker", "Grain Rot",
-        "Of Ash and Steel", "Palworld", "shapez 2 - Factory", "Nivalis Nights", "Mina the Hollower", "Potato Please"] },
-
+    { id: "indie", name: "Инди Года", banner: "Banners/indie.webp", cards: true, ratio: "2 / 3",
+        images: { "Big Walk": "Pictures/big.webp", "Mina the Hollower": "Pictures/mina.webp", "Meccha Chameleon": "Pictures/mecha.webp",
+        "Valheim": "Pictures/valheim.webp", "Mewgenics": "Pictures/mewgenics.webp", "Pathologic 3": "Pictures/pathologic.webp",
+        "How to Fish": "Pictures/fish.webp", "MOUSE: P.I. For Hire": "Pictures/mouse.webp" },
+        nominees: [
+        "Big Walk", "Mina the Hollower", "Meccha Chameleon", "Valheim",
+        "Mewgenics", "Pathologic 3", "How to Fish", "MOUSE: P.I. For Hire"] },
+        
     { id: "shooter", name: "Шутер Года", banner: "Banners/shooter.webp", cards: true, ratio: "2 / 3",
         images: {
         "Marathon": "Pictures/marathon.webp", "Call of Duty: Modern Warfare 4": "Pictures/call.webp",
