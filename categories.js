@@ -9,16 +9,23 @@ const CATEGORIES = [
         "Onimusha: Way of the Sword", "Queen Domain", "Mewgenics ",
         "Mina the Hollower", "Call of Duty®: Modern Warfare 4", "World of Warcraft: Forever", "Mortal Shell II", "Welcome to Elderfield", "Crimson Desert"] },
 
-    { id: "game-of-the-year", name: "Игра Года", banner: "Banners/year.webp", nominees: [
-        "Grand Theft Auto VI", "The Blood of Dawnwalker", "PRAGMATA",
-        "Resident Evil Requiem", "Control: Resonant", "007: First Light", "Forza Horizon 6", "Onimusha: Way of the Sword",
-        "ACE COMBAT 8: WINGS OF THEVE", "Nioh 3", "Mewgenics", "Resonance: A Plague Tale Legacy", "Lego Batman: Legacy of the Dark Knight"] },
+    { id: "game-of-the-year", name: "Игра Года", banner: "Banners/year.webp", cards: true, ratio: "2 / 3",
+        images: { "Resident Evil Requiem": "Pictures/resident.webp", "Grand Theft Auto VI": "Pictures/gta.webp", "007: First Light": "Pictures/007.webp",
+        "Control: Resonant": "Pictures/control.webp", "Lego Batman: Legacy of the Dark Knight": "Pictures/lego.webp", "Mewgenics": "Pictures/mewgenics.webp",
+        "Ace Combat 8: Wings of Theve": "Pictures/ace.webp", "Pragmata": "Pictures/pragmata.webp" },
+        nominees: [
+        "Resident Evil Requiem", "Grand Theft Auto VI", "007: First Light",
+        "Control: Resonant", "Lego Batman: Legacy of the Dark Knight", "Mewgenics", "Ace Combat 8: Wings of Theve", "Pragmata"] },
 
-    { id: "single-player", name: "Single-Player Года", banner: "Banners/single.webp", nominees: [
-        "PRAGMATA", "Resident Evil Requiem", "007: First Light", "Control: Resonant",
-        "The Blood of Dawnwalker", "Gears of War: E-Day", "Grand Theft Auto VI",
-        "ACE COMBAT 8: WINGS OF THEVE", "Onimusha: Way of the Sword", "Resonance: A Plague Tale Legacy",
-        "Crimson Desert", "Mortal Shell II", "Lego Batman: Legacy of the Dark Knight", "Marvel's Wolverine"] },
+    { id: "single-player", name: "Single-Player Года", banner: "Banners/single.webp", cards: true, ratio: "2 / 3",
+        images: {
+        "Resident Evil Requiem": "Pictures/resident.webp", "Grand Theft Auto VI": "Pictures/gta.webp", "PRAGMATA": "Pictures/pragmata.webp",
+        "007: First Light": "Pictures/007.webp", "Control: Resonant": "Pictures/control.webp", "Crimson Desert": "Pictures/crimson.webp", "Onimusha: Way of the Sword": "Pictures/onimusha.webp",
+        "Ace Combat 8: Wings of Theve": "Pictures/ace.webp" },
+        nominees: [
+        "Resident Evil Requiem", "Grand Theft Auto VI", "PRAGMATA", "007: First Light",
+        "Control: Resonant", "Crimson Desert", "Onimusha: Way of the Sword",
+        "Ace Combat 8: Wings of Theve"] },
 
     { id: "multiplayer", name: "Multiplayer Года", banner: "Banners/multiplayer.webp", cards: true, ratio: "2 / 3",
         images: {
