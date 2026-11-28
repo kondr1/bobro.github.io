@@ -334,11 +334,21 @@ function renderModalResults(category, animate = false) {
     if (!animate && resultsList.dataset.sig === signature) return;
 
     resultsList.dataset.sig = signature;
-    resultsList.className = "results-list" + (useCards ? " cards" : "") + (useCards && category.nominees.length === 1 ? " single" : "") + (animate ? " animate" : "");
-    resultsList.style.setProperty("--ratio", category.ratio || "3 / 4");
-
     const total = category.nominees.length;
-    resultsList.style.setProperty("--cols", total <= 6 ? Math.max(total, 3) : Math.ceil(total / 2));
+
+    // та же раскладка, что при голосовании: 5+ карточек в два ряда, неполный ряд по центру
+    const twoRows = useCards && total > 4;
+    const topCount = Math.ceil(total / 2);
+    const cols = twoRows ? Math.max(4, topCount) * 2 : Math.max(total, 3);
+    const startOf = count => (cols - count * 2) / 2 + 1;
+
+    resultsList.className = "results-list"
+        + (useCards ? " cards" : "")
+        + (twoRows ? " two-rows" : "")
+        + (useCards && total === 1 ? " single" : "")
+        + (animate ? " animate" : "");
+    resultsList.style.setProperty("--ratio", category.ratio || "3 / 4");
+    resultsList.style.setProperty("--cols", cols);
 
     if (totalVotes === 0) {
         resultsList.innerHTML = `
@@ -356,6 +366,16 @@ function renderModalResults(category, animate = false) {
             ? resultCardHTML(category, item, index, percentage, rank)
             : resultRowHTML(item, index, percentage, rank);
     }).join("");
+
+    if (twoRows) {
+        [[0, topCount], [topCount, total - topCount]].forEach(([index, count]) => {
+            const card = resultsList.children[index];
+            if (!card) return;
+
+            card.classList.add("row-start");
+            card.style.setProperty("--start", startOf(count));
+        });
+    }
 }
 
 

@@ -278,10 +278,12 @@ function openCategory(category) {
     const useCards = Boolean(category.cards);
     const total = category.nominees.length;
 
-    const twoRows = useCards && total > 6;
-    const topCount = Math.floor(total / 2);
-    const cols = twoRows ? Math.ceil(total / 2) * 2 : Math.max(total, 3);
-    const start = twoRows ? (cols - topCount * 2) / 2 + 1 : 1;
+    // 5+ кандидатов: два ряда, верхний больше или равен нижнему, неполный ряд по центру.
+    // Ширина сетки не меньше 4 карточек, поэтому при 5-6 карточки такие же большие, как при 7-8.
+    const twoRows = useCards && total > 4;
+    const topCount = Math.ceil(total / 2);
+    const cols = twoRows ? Math.max(4, topCount) * 2 : Math.max(total, 3);
+    const startOf = count => (cols - count * 2) / 2 + 1;
 
     nomineesList.className = "nominees-list"
         + (useCards ? " cards" : "")
@@ -289,7 +291,6 @@ function openCategory(category) {
         + (useCards && total === 1 ? " single" : "")
         + (useCards && selected.length ? " has-selected" : "");
     nomineesList.style.setProperty("--cols", cols);
-    nomineesList.style.setProperty("--start", start);
     nomineesList.style.setProperty("--ratio", category.ratio || "3 / 4"); // пропорция карточек: "2 / 3" для постеров игр
 
     nomineesList.innerHTML = category.nominees.map((nominee, i) => {
@@ -304,7 +305,16 @@ function openCategory(category) {
             </button>`;
     }).join("");
 
-    if (twoRows) nomineesList.children[0]?.classList.add("row-start");
+    // первая карточка каждого ряда сдвигается так, чтобы ряд оказался по центру
+    if (twoRows) {
+        [[0, topCount], [topCount, total - topCount]].forEach(([index, count]) => {
+            const card = nomineesList.children[index];
+            if (!card) return;
+
+            card.classList.add("row-start");
+            card.style.setProperty("--start", startOf(count));
+        });
+    }
 
     modal.classList.add("active");
     document.body.classList.add("modal-open");

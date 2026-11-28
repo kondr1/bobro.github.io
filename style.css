@@ -2315,13 +2315,16 @@ body:has(.count-section) main {
     .count-box span { font-size: 10px; margin-top: 6px; }
 }
 
-/* ============ Два ряда карточек (7+ кандидатов) ============ */
-/* Верхний ряд по центру, нижний на всю ширину, все карточки одного размера.
+/* ============ Два ряда карточек (5+ кандидатов) ============ */
+/* Два ряда одного размера, неполный ряд по центру (--start задаёт script.js / results.js).
    Только для ПК: на планшетах (3 колонки) и телефонах (список) раскладка прежняя. */
 
 @media (min-width: 1001px) {
-    .nominees-list.cards.two-rows .nominee-card { grid-column: span 2; }
-    .nominees-list.cards.two-rows .nominee-card.row-start { grid-column: var(--start) / span 2; }
+    .nominees-list.cards.two-rows .nominee-card,
+    .results-list.cards.two-rows .result-card { grid-column: span 2; }
+
+    .nominees-list.cards.two-rows .nominee-card.row-start,
+    .results-list.cards.two-rows .result-card.row-start { grid-column: var(--start) / span 2; }
 }
 
 /* Firefox: только для него, иначе scrollbar-color отключит ::-webkit-scrollbar в Chrome и Safari */
