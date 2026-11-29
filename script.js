@@ -12,8 +12,6 @@ try {
     console.error("Supabase недоступен:", error);
 }
 
-// Таймер (по МСК). Дата берётся из config.js
-
 const votingEnd = VOTING_END;
 const countdownEl = document.getElementById("countdown");
 
@@ -120,8 +118,6 @@ function createCategoryCards() {
 
 
 // Модалка номинации
-
-// Счётчик между кнопками: "Номинация 3 из 23" + полоска прогресса
 function counterHTML(i, total) {
     const percent = ((i + 1) / total * 100).toFixed(1);
 
@@ -175,9 +171,6 @@ function updateCategoryNavigation() {
 }
 
 
-// Поиск картинки кандидата
-// регистр, пробелы и вид тире не важны
-
 const normKey = v => String(v).toLowerCase().replace(/[\u2010-\u2015\u2212]/g, "-").replace(/\s+/g, " ").trim();
 
 function findImage(category, nominee) {
@@ -191,7 +184,6 @@ function findImage(category, nominee) {
     return category._imgMap[normKey(nominee)];
 }
 
-// предупреждения в консоли, если categories.js заполнен с ошибками
 CATEGORIES.forEach(category => {
     if (!category.images) return;
 
@@ -278,8 +270,6 @@ function openCategory(category) {
     const useCards = Boolean(category.cards);
     const total = category.nominees.length;
 
-    // 5+ кандидатов: два ряда, верхний больше или равен нижнему, неполный ряд по центру.
-    // Ширина сетки не меньше 4 карточек, поэтому при 5-6 карточки такие же большие, как при 7-8.
     const twoRows = useCards && total > 4;
     const topCount = Math.ceil(total / 2);
     const cols = twoRows ? Math.max(4, topCount) * 2 : Math.max(total, 3);
@@ -547,6 +537,8 @@ async function voteForNominee(category, nominee, button) {
 }
 
 
+// Окно "спасибо" и конфетти
+
 const thanksModal = $("thanks-modal");
 
 const allVoted = () => CATEGORIES.every(hasVoted);
@@ -557,6 +549,7 @@ function showThanks() {
         : "";
 
     $("thanks-text").textContent = `Вы проголосовали во всех ${CATEGORIES.length} номинациях.`
+        + (when ? ` Итоги объявим ${when} по МСК.` : "")
         + " Голос можно поменять до конца голосования.";
 
     thanksModal.classList.add("active");
@@ -566,9 +559,11 @@ function showThanks() {
 
 function closeThanks() {
     thanksModal.classList.remove("active");
+
+    closeModal();
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-// конфетти сыплется сверху экрана
 function celebrate() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -651,7 +646,6 @@ buildStrip();
 revealCards(categoriesGrid);
 updateCountdown();
 
-// при наведении грузим только баннер, при нажатии - баннер и картинки кандидатов
 const cardOf = event => event.target.closest?.(".category-card");
 
 categoriesGrid.addEventListener("pointerover", event => {
