@@ -107,7 +107,7 @@ const CATEGORIES = [
         images: {
         "AION 2": "Pictures/aion.webp", "2XKO": "Pictures/2xko.webp", "Neverness to Everness": "Pictures/nte.webp",
         "Aniimo": "Pictures/animo.webp", "Pokemon Champions": "Pictures/pokemon.webp",
-        "Arknights: Endfield": "Pictures/arknights.webp", "Duet Night Abyss": "Pictures/duet.webp", "Persona 5: The Phantom X": "Pictures/p5x.webp" },
+        "Arknights: Endfield": "Pictures/arknights.webp", "Duet Night Abyss": "Pictures/duet.webp", },
         nominees: [
         "AION 2", "2XKO", "Neverness to Everness", "Aniimo",
         "Pokemon Champions", "Arknights: Endfield", "Duet Night Abyss",] },

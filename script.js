@@ -8,9 +8,9 @@ let supabaseClient = null;
 try {
     supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 } catch (error) {
-    // библиотека не загрузилась (VPN, блокировщик): номинации всё равно покажем
     console.error("Supabase недоступен:", error);
 }
+
 
 const votingEnd = VOTING_END;
 const countdownEl = document.getElementById("countdown");
@@ -118,6 +118,8 @@ function createCategoryCards() {
 
 
 // Модалка номинации
+
+// Счётчик между кнопками: "Номинация 3 из 23" + полоска прогресса
 function counterHTML(i, total) {
     const percent = ((i + 1) / total * 100).toFixed(1);
 
@@ -148,9 +150,56 @@ function showCurrentInStrip(i) {
 const hasVoted = category => (userVotes[category.id] || []).length > 0;
 
 // Отмечаем номинации, в которых уже проголосовали (карточки и строка с номерами)
-function refreshVoteMarks() {
+function refreshVoteMarks(animateStars = false) {
     categoriesGrid.querySelectorAll(".category-card").forEach((card, i) => card.classList.toggle("voted", hasVoted(CATEGORIES[i])));
     navStrip.querySelectorAll(".strip-item").forEach((item, i) => item.classList.toggle("voted", hasVoted(CATEGORIES[i])));
+
+    updateStars(animateStars);
+}
+
+// Звёзды в шапке: 1-я за первый голос, 2-я за половину номинаций, 3-я за все
+const starsEl = $("stars");
+const STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 15.1,8.6 22.3,9.5 17,14.5 18.4,21.7 12,18.2 5.6,21.7 7,14.5 1.7,9.5 8.9,8.6"/></svg>';
+
+function starThresholds() {
+    const total = CATEGORIES.length;
+    return [1, Math.ceil(total / 2), total];
+}
+
+function buildStars() {
+    const need = starThresholds();
+    const titles = ["Первый голос", `Проголосовано в ${need[1]} номинациях`, "Проголосовано во всех номинациях"];
+
+    starsEl.innerHTML = need.map((n, i) => `<span class="star" title="${titles[i]}">${STAR_SVG}</span>`).join("")
+        + '<span class="stars-count" id="stars-count"></span>';
+}
+
+let holdStars = false; // на время финальной последовательности звёзды ждут
+
+function updateStars(animate) {
+    const voted = CATEGORIES.filter(hasVoted).length;
+    const need = starThresholds();
+
+    $("stars-count").textContent = `${voted}/${CATEGORIES.length}`;
+    starsEl.setAttribute("aria-label", `Проголосовано: ${voted} из ${CATEGORIES.length}`);
+
+    // окно номинации открыто: звёзды за окном не видно, заполним их после закрытия
+    if (animate && modal.classList.contains("active")) return;
+    const earned = need.filter(n => voted >= n).length;
+
+    starsEl.querySelectorAll(".star").forEach((star, i) => {
+        const on = i < earned;
+        const isNew = on && !star.classList.contains("on");
+
+        star.classList.toggle("on", on);
+        star.classList.remove("pop");
+
+        if (isNew && animate) {
+            void star.offsetWidth; // перезапуск анимации
+            star.classList.add("pop");
+        }
+    });
+
 }
 
 function updateCategoryNavigation() {
@@ -171,6 +220,9 @@ function updateCategoryNavigation() {
 }
 
 
+// Поиск картинки кандидата
+// регистр, пробелы и вид тире не важны
+
 const normKey = v => String(v).toLowerCase().replace(/[\u2010-\u2015\u2212]/g, "-").replace(/\s+/g, " ").trim();
 
 function findImage(category, nominee) {
@@ -184,6 +236,7 @@ function findImage(category, nominee) {
     return category._imgMap[normKey(nominee)];
 }
 
+// предупреждения в консоли, если categories.js заполнен с ошибками
 CATEGORIES.forEach(category => {
     if (!category.images) return;
 
@@ -270,6 +323,8 @@ function openCategory(category) {
     const useCards = Boolean(category.cards);
     const total = category.nominees.length;
 
+    // 5+ кандидатов: два ряда, верхний больше или равен нижнему, неполный ряд по центру.
+    // Ширина сетки не меньше 4 карточек, поэтому при 5-6 карточки такие же большие, как при 7-8.
     const twoRows = useCards && total > 4;
     const topCount = Math.ceil(total / 2);
     const cols = twoRows ? Math.max(4, topCount) * 2 : Math.max(total, 3);
@@ -326,6 +381,9 @@ function closeModal() {
     modal.classList.remove("active");
     document.body.classList.remove("modal-open");
     document.body.style.overflow = "";
+
+    // после закрытия окна заполняем звёзды, которые заработали, пока оно было открыто
+    setTimeout(() => { if (!holdStars) updateStars(true); }, 250);
 }
 
 function stepCategory(step) {
@@ -526,14 +584,20 @@ async function voteForNominee(category, nominee, button) {
     }
 
     userVotes[category.id] = [nominee];
+
+    const finishing = !wasComplete && allVoted(); // этот голос был последним
+    if (finishing) holdStars = true;
+
     voteMessage.textContent = "✓ Голос сохранён!";
     burst(button);
 
     nomineesList.querySelectorAll(".nominee").forEach(el => el.setAttribute("aria-pressed", String(el.classList.contains("selected"))));
 
-    refreshVoteMarks();
+    refreshVoteMarks(true);
 
-    if (!wasComplete && allVoted()) setTimeout(showThanks, 700);
+    // последний недостающий голос: закрываем окно, наверх, звёзды, потом "спасибо"
+    // (один раз, смена голоса после этого последовательность не повторяет)
+    if (finishing) setTimeout(finishSequence, 700);
 }
 
 
@@ -544,13 +608,10 @@ const thanksModal = $("thanks-modal");
 const allVoted = () => CATEGORIES.every(hasVoted);
 
 function showThanks() {
-    const when = typeof RESULTS_AT !== "undefined"
-        ? RESULTS_AT.toLocaleString("ru-RU", { timeZone: "Europe/Moscow", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })
-        : "";
+    const end = VOTING_END.toLocaleDateString("ru-RU", { timeZone: "Europe/Moscow", day: "numeric", month: "long" });
 
-    $("thanks-text").textContent = `Вы проголосовали во всех ${CATEGORIES.length} номинациях.`
-        + (when ? ` Итоги объявим ${when} по МСК.` : "")
-        + " Голос можно поменять до конца голосования.";
+    $("thanks-text").textContent = `Вы проголосовали во всех ${CATEGORIES.length} номинациях. `
+        + `Голосование идёт до ${end}, и до этого момента вы можете изменить свой выбор.`;
 
     thanksModal.classList.add("active");
     document.body.style.overflow = "hidden";
@@ -559,11 +620,35 @@ function showThanks() {
 
 function closeThanks() {
     thanksModal.classList.remove("active");
-
-    closeModal();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    document.body.style.overflow = "";
 }
 
+// ждём, пока страница доедет до верха (но не дольше 2 секунд)
+function whenAtTop(callback) {
+    const start = Date.now();
+
+    (function check() {
+        if (window.scrollY < 3 || Date.now() - start > 2000) callback();
+        else setTimeout(check, 100);
+    })();
+}
+
+// закрыть окно номинации -> наверх главной -> звёзды заполняются -> "спасибо"
+function finishSequence() {
+    closeModal();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    whenAtTop(() => {
+        setTimeout(() => {
+            holdStars = false;
+            updateStars(true);
+
+            setTimeout(showThanks, 1400); // даём звёздам доиграть
+        }, 250);
+    });
+}
+
+// конфетти сыплется сверху экрана
 function celebrate() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -643,9 +728,12 @@ document.addEventListener("keydown", event => {
 
 createCategoryCards();
 buildStrip();
+buildStars();
+updateStars(false);
 revealCards(categoriesGrid);
 updateCountdown();
 
+// при наведении грузим только баннер, при нажатии - баннер и картинки кандидатов
 const cardOf = event => event.target.closest?.(".category-card");
 
 categoriesGrid.addEventListener("pointerover", event => {
