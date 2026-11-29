@@ -8,9 +8,11 @@ let supabaseClient = null;
 try {
     supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 } catch (error) {
+    // библиотека не загрузилась (VPN, блокировщик): номинации всё равно покажем
     console.error("Supabase недоступен:", error);
 }
 
+// Таймер (по МСК). Дата берётся из config.js
 
 const votingEnd = VOTING_END;
 const countdownEl = document.getElementById("countdown");
@@ -157,21 +159,21 @@ function refreshVoteMarks(animateStars = false) {
     updateStars(animateStars);
 }
 
-// Звёзды в шапке: 1-я за первый голос, 2-я за половину номинаций, 3-я за все
+// Звёзды в шапке (слева направо): левая за первый голос, правая за половину номинаций,
+// средняя (самая большая) за все номинации - её получаешь последней
 const starsEl = $("stars");
 const STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 15.1,8.6 22.3,9.5 17,14.5 18.4,21.7 12,18.2 5.6,21.7 7,14.5 1.7,9.5 8.9,8.6"/></svg>';
 
 function starThresholds() {
     const total = CATEGORIES.length;
-    return [1, Math.ceil(total / 2), total];
+    return [1, total, Math.ceil(total / 2)]; // по порядку звёзд слева направо
 }
 
 function buildStars() {
     const need = starThresholds();
-    const titles = ["Первый голос", `Проголосовано в ${need[1]} номинациях`, "Проголосовано во всех номинациях"];
+    const titles = ["Первый голос", "Проголосовано во всех номинациях", `Проголосовано в ${need[2]} номинациях`];
 
-    starsEl.innerHTML = need.map((n, i) => `<span class="star" title="${titles[i]}">${STAR_SVG}</span>`).join("")
-        + '<span class="stars-count" id="stars-count"></span>';
+    starsEl.innerHTML = need.map((n, i) => `<span class="star" title="${titles[i]}">${STAR_SVG}</span>`).join("");
 }
 
 let holdStars = false; // на время финальной последовательности звёзды ждут
@@ -180,15 +182,13 @@ function updateStars(animate) {
     const voted = CATEGORIES.filter(hasVoted).length;
     const need = starThresholds();
 
-    $("stars-count").textContent = `${voted}/${CATEGORIES.length}`;
     starsEl.setAttribute("aria-label", `Проголосовано: ${voted} из ${CATEGORIES.length}`);
 
     // окно номинации открыто: звёзды за окном не видно, заполним их после закрытия
     if (animate && modal.classList.contains("active")) return;
-    const earned = need.filter(n => voted >= n).length;
 
     starsEl.querySelectorAll(".star").forEach((star, i) => {
-        const on = i < earned;
+        const on = voted >= need[i];
         const isNew = on && !star.classList.contains("on");
 
         star.classList.toggle("on", on);
