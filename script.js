@@ -498,6 +498,8 @@ async function voteForNominee(category, nominee, button) {
 
     voteBusy = true;
 
+    const wasComplete = allVoted();
+
     // Мгновенная визуальная реакция
     nomineesList.querySelectorAll(".nominee.selected").forEach(el => el.classList.remove("selected"));
     button.classList.add("selected");
@@ -540,7 +542,58 @@ async function voteForNominee(category, nominee, button) {
     nomineesList.querySelectorAll(".nominee").forEach(el => el.setAttribute("aria-pressed", String(el.classList.contains("selected"))));
 
     refreshVoteMarks();
+
+    if (!wasComplete && allVoted()) setTimeout(showThanks, 700);
 }
+
+
+const thanksModal = $("thanks-modal");
+
+const allVoted = () => CATEGORIES.every(hasVoted);
+
+function showThanks() {
+    const when = typeof RESULTS_AT !== "undefined"
+        ? RESULTS_AT.toLocaleString("ru-RU", { timeZone: "Europe/Moscow", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })
+        : "";
+
+    $("thanks-text").textContent = `Вы проголосовали во всех ${CATEGORIES.length} номинациях.`
+        + " Голос можно поменять до конца голосования.";
+
+    thanksModal.classList.add("active");
+    document.body.style.overflow = "hidden";
+    celebrate();
+}
+
+function closeThanks() {
+    thanksModal.classList.remove("active");
+}
+
+// конфетти сыплется сверху экрана
+function celebrate() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const colors = ["#fbbf24", "#ffe08a", "#e12cff", "#c084fc", "#8b3dff", "#4f7cff"];
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const count = w < 650 ? 45 : 80;
+
+    for (let i = 0; i < count; i++) {
+        const p = document.createElement("i");
+        p.className = "confetti";
+        p.style.cssText = `left:${Math.random() * w}px;top:-12px;background:${colors[i % colors.length]}`;
+        document.body.appendChild(p);
+
+        const drift = (Math.random() - 0.5) * 220;
+
+        p.animate([
+            { transform: "translate(0, 0) rotate(0deg)", opacity: 1 },
+            { transform: `translate(${drift}px, ${h + 40}px) rotate(${360 + Math.random() * 540}deg)`, opacity: 0.9 }
+        ], { duration: 1800 + Math.random() * 1800, delay: Math.random() * 500, easing: "cubic-bezier(0.3, 0.1, 0.6, 1)", fill: "backwards" }).onfinish = () => p.remove();
+    }
+}
+
+$("thanks-close").addEventListener("click", closeThanks);
+document.querySelector("#thanks-modal .modal-overlay").addEventListener("click", closeThanks);
 
 
 // События
@@ -576,13 +629,15 @@ document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
         accountMenu.classList.remove("active");
 
+        if (thanksModal.classList.contains("active")) { closeThanks(); return; }
+
         if (loginModal.classList.contains("active")) closeLoginModal();
         else if (modal.classList.contains("active")) closeModal();
 
         return;
     }
 
-    if (!modal.classList.contains("active") || loginModal.classList.contains("active")) return;
+    if (!modal.classList.contains("active") || loginModal.classList.contains("active") || thanksModal.classList.contains("active")) return;
 
     if (event.key === "ArrowLeft") stepCategory(-1);
     if (event.key === "ArrowRight") stepCategory(1);

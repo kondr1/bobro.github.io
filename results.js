@@ -30,7 +30,7 @@ const navCounter          = document.getElementById("nav-counter");
 const navStrip            = document.getElementById("nom-strip");
 const resultsBanner       = document.getElementById("results-banner");
 
-const REFRESH_MS = 10000;
+const REFRESH_MS = 60000;
 
 let voteResults = {};
 let openedCategoryId = null;
@@ -191,10 +191,9 @@ function openCategory(category) {
     document.body.style.overflow = "hidden";
 
     updateNavigation();
-    modalContent.scrollTop = 0; // при переключении номинаций начинаем сверху
+    modalContent.scrollTop = 0; 
 
-    // свежие данные при открытии (не чаще раза в 3 секунды)
-    if (Date.now() - lastLoadAt > 3000) loadResults();
+    if (Date.now() - lastLoadAt > 60000) loadResults();
 }
 
 // Переключение между номинациями

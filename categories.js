@@ -169,10 +169,11 @@ const CATEGORIES = [
 
     { id: "most-anticipated", name: "Ожидание Года", banner: "Banners/anticipated.webp", cards: true, ratio: "2 / 3",
         images: { "Persona 6": "Pictures/persona.webp", "Ananta": "Pictures/ananta.webp", "Fable": "Pictures/fable.webp",
-        "Stranger Than Heaven": "Pictures/stranger.webp", "The Witcher 4": "Pictures/witcher4.webp", "Final Fantasy VII Revelation": "Pictures/ff7.webp", "Star Citizen": "Pictures/starcitizen.webp" },
+        "Stranger Than Heaven": "Pictures/stranger.webp", "The Witcher 4": "Pictures/witcher4.webp", "Final Fantasy VII Revelation": "Pictures/ff7.webp", "Star Citizen": "Pictures/starcitizen.webp", 
+        "Resident Evil Veronica": "Pictures/veronica.webp" },
         nominees: [
         "Persona 6", "Ananta", "Fable",
-        "Stranger Than Heaven", "The Witcher 4", "Final Fantasy VII Revelation", "Star Citizen"] },
+        "Stranger Than Heaven", "The Witcher 4", "Final Fantasy VII Revelation", "Star Citizen", "Resident Evil Veronica"] },
 
     { id: "man-of-the-year", name: "Мужчина Года", banner: "Banners/man.webp", cards: true,
         images: {
