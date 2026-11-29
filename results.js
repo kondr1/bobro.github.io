@@ -335,7 +335,6 @@ function renderModalResults(category, animate = false) {
     resultsList.dataset.sig = signature;
     const total = category.nominees.length;
 
-    // та же раскладка, что при голосовании: 5+ карточек в два ряда, неполный ряд по центру
     const twoRows = useCards && total > 4;
     const topCount = Math.ceil(total / 2);
     const cols = twoRows ? Math.max(4, topCount) * 2 : Math.max(total, 3);

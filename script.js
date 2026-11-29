@@ -151,7 +151,6 @@ function showCurrentInStrip(i) {
 
 const hasVoted = category => (userVotes[category.id] || []).length > 0;
 
-// Отмечаем номинации, в которых уже проголосовали (карточки и строка с номерами)
 function refreshVoteMarks(animateStars = false) {
     categoriesGrid.querySelectorAll(".category-card").forEach((card, i) => card.classList.toggle("voted", hasVoted(CATEGORIES[i])));
     navStrip.querySelectorAll(".strip-item").forEach((item, i) => item.classList.toggle("voted", hasVoted(CATEGORIES[i])));
@@ -611,7 +610,7 @@ function showThanks() {
     const end = VOTING_END.toLocaleDateString("ru-RU", { timeZone: "Europe/Moscow", day: "numeric", month: "long" });
 
     $("thanks-text").textContent = `Вы проголосовали во всех ${CATEGORIES.length} номинациях. `
-        + `Голосование идёт до ${end}, и до этого момента вы можете изменить свой выбор.`;
+        + `Голосование закончится ${end}, и до этого момента вы можете изменить свой выбор.`;
 
     thanksModal.classList.add("active");
     document.body.style.overflow = "hidden";
