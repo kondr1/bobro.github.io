@@ -110,7 +110,7 @@ const CATEGORIES = [
         "Arknights: Endfield": "Pictures/arknights.webp", "Duet Night Abyss": "Pictures/duet.webp", "Persona 5: The Phantom X": "Pictures/p5x.webp" },
         nominees: [
         "AION 2", "2XKO", "Neverness to Everness", "Aniimo",
-        "Pokemon Champions", "Arknights: Endfield", "Duet Night Abyss", "Persona 5: The Phantom X"] },
+        "Pokemon Champions", "Arknights: Endfield", "Duet Night Abyss",] },
 
     { id: "remaster-remake", name: "Remaster/Remake Года", banner: "Banners/remake.webp", cards: true, ratio: "2 / 3", 
         images: {
