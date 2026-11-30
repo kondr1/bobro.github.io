@@ -161,7 +161,7 @@ const CATEGORIES = [
         "Resident Evil Requiem", "Trails in the Sky 2nd Chapter",
         "Onimusha: Way of the Sword", "Control Resonant", "007: First Light", "Ace Combat 8", "Mewgenics"] },
 
-    { id: "expedition", name: "Экспедиция года", banner: "Banners/sort.webp", cards: true, ratio: "2 / 3",
+    { id: "expedition", name: "Экспедиция года", banner: "Banners/banner.webp", cards: true, ratio: "2 / 3",
         images: {
         "Clair Obscur: Expedition 33": "Pictures/expedition.webp" },
         nominees: [
