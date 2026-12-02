@@ -8,9 +8,8 @@
     <!-- даты берутся из config.js -->
     <script src="./config.js"></script>
 
-    <!-- true: до RESULTS_AT людей кидает на страницу подсчёта (ставить перед запуском). false: для тестов -->
     <script>
-        const HIDE_RESULTS_UNTIL_END = true;
+        const HIDE_RESULTS_UNTIL_END = false;
 
         if (HIDE_RESULTS_UNTIL_END && new Date() < RESULTS_AT) {
             location.replace("counting.html");
@@ -63,6 +62,7 @@
             <p>Нажмите на номинацию, чтобы посмотреть результаты</p>
             <div class="results-update-status" id="updateStatus" role="status">Загрузка результатов...</div>
         </div>
+
 
         <div class="results-error" id="errorMessage"></div>
 
